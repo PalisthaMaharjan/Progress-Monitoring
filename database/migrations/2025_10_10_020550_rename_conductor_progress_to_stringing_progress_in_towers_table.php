@@ -9,20 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::table('towers', function (Blueprint $table) {
-            $table->renameColumn('conductor_progress', 'stringing_progress');
-        });
-    }
+    // public function up(): void
+    // {
+    //     Schema::table('towers', function (Blueprint $table) {
+    //         $table->renameColumn('conductor_progress', 'stringing_progress');
+    //     });
+    // }
 
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
-        Schema::table('towers', function (Blueprint $table) {
-            $table->renameColumn('stringing_progress', 'conductor_progress');
-        });
-    }
+    // public function down(): void
+    // {
+    //     Schema::table('towers', function (Blueprint $table) {
+    //         $table->renameColumn('stringing_progress', 'conductor_progress');
+    //     });
+    // }
 };
