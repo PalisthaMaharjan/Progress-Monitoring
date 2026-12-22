@@ -22,21 +22,27 @@
         <!-- Sticky Top Header -->
         <header class="navbar-expand-lg navbar-light bg-white border-bottom px-4 py-3 header-navbar sticky-top">
             <div class="container-fluid">
-                <div class=" d-flex align-items-center gap-3">
-                    <button class="btn btn-link text-dark p-1 sidebar-toggle" id="sidebarToggle" type="button">
-                        <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-
-<div class="d-flex align-items-center gap-3">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo" class="navbar-brand h1 mb-0 fw-bold text-dark !w-[10%]" style="object-fit: contain; width: 20%;">
-                    <div class="navbar-nav ms-auto">
-                        <span class="navbar-text text-dark">{{ date('M d, Y') }}</span>
+                <div class="d-flex align-items-center justify-content-between w-100 gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-link text-dark p-1 sidebar-toggle" id="sidebarToggle" type="button">
+                            <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="navbar-brand h1 mb-0 fw-bold text-dark !w-[10%]" style="object-fit: contain; width: 20%;">
                     </div>
+
+                    <!-- Header date -->
+                    <div class="header-date d-flex align-items-center gap-2 px-3 py-2 rounded-pill border bg-light" style="white-space: nowrap;">
+                        <svg width="18" height="18" fill="none" stroke="#006699" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"></path>
+                        </svg>
+                        <div class="d-flex flex-column lh-1">
+                            <span class="text-uppercase text-muted fw-semibold" style="font-size: 10px; letter-spacing: .06em;">{{ now()->format('l') }}</span>
+                            <span class="fw-semibold text-dark" style="font-size: 14px;">{{ now()->format('M d, Y') }}</span>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </header>
 
