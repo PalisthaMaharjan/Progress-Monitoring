@@ -564,6 +564,45 @@ input , textarea {
     }
 }
 
+/* Header logo and date */
+.header-navbar {
+    padding: 0.75rem 1.25rem;
+}
+
+.header-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.header-logo {
+    display: block;
+    height: 52px;
+    width: auto;
+    max-width: min(340px, 48vw);
+    object-fit: contain;
+}
+
+.header-date {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.header-date-day {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+}
+
+.header-date-value {
+    font-size: 14px;
+}
+
+@media (max-width: 992px) {
+    .header-logo {
+        height: 44px;
+        max-width: min(280px, 50vw);
+    }
+}
+
 /* Mobile responsive - hide text on small screens */
 @media (max-width: 768px) {
     .sidebar .nav-link span {
@@ -572,6 +611,35 @@ input , textarea {
 
     .sidebar .nav-link {
         justify-content: center !important;
+    }
+
+    .header-navbar {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .header-logo {
+        height: 36px;
+        max-width: min(210px, 48vw);
+    }
+
+    .header-date {
+        padding-top: 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        height: 32px;
+        max-width: min(168px, 46vw);
+    }
+
+    .header-date-day {
+        display: none;
+    }
+
+    .header-date-value {
+        font-size: 12px;
     }
 }
 

@@ -44,6 +44,8 @@ class TowerController extends Controller
      */
     public function store(Request $request)
     {
+        $this->normalizeLegAmounts($request);
+
         $validated = $request->validate([
             'project_id' => ['required', 'exists:projects,id'],
             'tower_name' => ['required', 'string', 'max:255'],
@@ -112,6 +114,8 @@ class TowerController extends Controller
      */
     public function update(Request $request, Tower $tower)
     {
+        $this->normalizeLegAmounts($request);
+
         $validated = $request->validate([
             'project_id' => ['required', 'exists:projects,id'],
             'tower_name' => ['required', 'string', 'max:255'],
@@ -174,5 +178,25 @@ class TowerController extends Controller
     {
         $tower->delete();
         return redirect()->route('towers.index')->with('success', 'Tower deleted successfully!');
+    }
+
+    /**
+     * Convert formatted NPR amounts (with commas) back to plain numbers.
+     */
+    private function normalizeLegAmounts(Request $request): void
+    {
+        $legs = $request->input('legs');
+
+        if (! is_array($legs)) {
+            return;
+        }
+
+        foreach ($legs as $index => $leg) {
+            if (array_key_exists('amount', $leg)) {
+                $legs[$index]['amount'] = normalize_npr($leg['amount']);
+            }
+        }
+
+        $request->merge(['legs' => $legs]);
     }
 }

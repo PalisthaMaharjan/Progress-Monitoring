@@ -8,6 +8,11 @@
 
         <title>@yield('title', config('app.name', 'Laravel'))</title>
 
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32x32.png') }}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/favicon-16x16.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+
         <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
@@ -20,26 +25,26 @@
     </head>
     <body class="bg-light">
         <!-- Sticky Top Header -->
-        <header class="navbar-expand-lg navbar-light bg-white border-bottom px-4 py-3 header-navbar sticky-top">
-            <div class="container-fluid">
-                <div class="d-flex align-items-center justify-content-between w-100 gap-3">
-                    <div class="d-flex align-items-center gap-3">
-                        <button class="btn btn-link text-dark p-1 sidebar-toggle" id="sidebarToggle" type="button">
+        <header class="navbar-expand-lg navbar-light bg-white border-bottom header-navbar sticky-top">
+            <div class="container-fluid px-0">
+                <div class="d-flex align-items-center justify-content-between w-100 gap-2 gap-md-3">
+                    <div class="header-brand d-flex align-items-center gap-2 gap-md-3">
+                        <button class="btn btn-link text-dark p-1 sidebar-toggle flex-shrink-0" id="sidebarToggle" type="button">
                             <svg class="w-5 h-5" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
-                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="navbar-brand h1 mb-0 fw-bold text-dark !w-[10%]" style="object-fit: contain; width: 20%;">
+                        <img src="{{ asset('images/logo.png') }}" alt="Transmission Line Progress Monitoring" class="header-logo">
                     </div>
 
                     <!-- Header date -->
-                    <div class="header-date d-flex align-items-center gap-2 px-3 py-2 rounded-pill border bg-light" style="white-space: nowrap;">
+                    <div class="header-date d-flex align-items-center gap-2 px-2 px-md-3 py-2 rounded-pill border bg-light">
                         <svg width="18" height="18" fill="none" stroke="#006699" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"></path>
                         </svg>
                         <div class="d-flex flex-column lh-1">
-                            <span class="text-uppercase text-muted fw-semibold" style="font-size: 10px; letter-spacing: .06em;">{{ now()->format('l') }}</span>
-                            <span class="fw-semibold text-dark" style="font-size: 14px;">{{ now()->format('M d, Y') }}</span>
+                            <span class="header-date-day text-uppercase text-muted fw-semibold">{{ now()->format('l') }}</span>
+                            <span class="header-date-value fw-semibold text-dark">{{ now()->format('M d, Y') }}</span>
                         </div>
                     </div>
                 </div>
@@ -116,26 +121,40 @@
             </main>
         </div>
 
+        <!-- Bootstrap JavaScript -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
         <script>
+            function dismissAlert(alertEl) {
+                if (!alertEl) {
+                    return;
+                }
+
+                if (window.bootstrap && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(alertEl).close();
+                    return;
+                }
+
+                alertEl.remove();
+            }
+
             document.addEventListener('DOMContentLoaded', function() {
                 // Auto-dismiss alerts after 5 seconds
                 const successAlert = document.getElementById('successAlert');
                 const errorAlert = document.getElementById('errorAlert');
-                
+
                 if (successAlert) {
                     setTimeout(function() {
-                        const bsAlert = new bootstrap.Alert(successAlert);
-                        bsAlert.close();
-                    }, 50000);
+                        dismissAlert(successAlert);
+                    }, 5000);
                 }
-                
+
                 if (errorAlert) {
                     setTimeout(function() {
-                        const bsAlert = new bootstrap.Alert(errorAlert);
-                        bsAlert.close();
-                    }, 50000);
+                        dismissAlert(errorAlert);
+                    }, 5000);
                 }
-                
+
                 const sidebarLinks = document.querySelectorAll('.sidebar-link');
                 const mainContent = document.querySelector('main');
                 const sidebar = document.getElementById('sidebar');
@@ -196,8 +215,86 @@
             });
         </script>
 
-        <!-- Bootstrap JavaScript -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+        <script>
+            function formatNepaliInteger(digits) {
+                if (!digits) {
+                    return '';
+                }
+
+                digits = digits.replace(/^0+(?=\d)/, '');
+                if (digits.length <= 3) {
+                    return digits;
+                }
+
+                const lastThree = digits.slice(-3);
+                const remaining = digits.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+                return remaining + ',' + lastThree;
+            }
+
+            function formatNprValue(value) {
+                if (value === null || value === undefined) {
+                    return '';
+                }
+
+                let raw = String(value).replace(/,/g, '').replace(/[^\d.]/g, '');
+                const firstDot = raw.indexOf('.');
+                if (firstDot !== -1) {
+                    raw = raw.slice(0, firstDot + 1) + raw.slice(firstDot + 1).replace(/\./g, '');
+                }
+
+                const endsWithDot = raw.endsWith('.');
+                const parts = raw.split('.');
+                const integerPart = parts[0] || '';
+                const decimalPart = parts.length > 1 ? parts[1].slice(0, 2) : undefined;
+                let formatted = formatNepaliInteger(integerPart);
+
+                if (decimalPart !== undefined) {
+                    formatted += '.' + decimalPart;
+                } else if (endsWithDot) {
+                    formatted += '.';
+                }
+
+                return formatted;
+            }
+
+            function applyNprFormatting(input) {
+                const previous = input.value;
+                const caret = input.selectionStart ?? previous.length;
+                const digitsBeforeCaret = previous.slice(0, caret).replace(/[^\d.]/g, '').length;
+                const formatted = formatNprValue(previous);
+                input.value = formatted;
+
+                let seen = 0;
+                let nextCaret = formatted.length;
+                for (let i = 0; i < formatted.length; i++) {
+                    if (/[\d.]/.test(formatted[i])) {
+                        seen++;
+                    }
+                    if (seen >= digitsBeforeCaret) {
+                        nextCaret = i + 1;
+                        break;
+                    }
+                }
+
+                if (document.activeElement === input && typeof input.setSelectionRange === 'function') {
+                    input.setSelectionRange(nextCaret, nextCaret);
+                }
+            }
+
+            document.addEventListener('input', function(event) {
+                if (event.target.classList && event.target.classList.contains('npr-amount')) {
+                    applyNprFormatting(event.target);
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.npr-amount').forEach(function(input) {
+                    if (input.value) {
+                        input.value = formatNprValue(input.value);
+                    }
+                });
+            });
+        </script>
 
         <!-- Custom JavaScript (no Vite) -->
 

@@ -152,13 +152,13 @@
 									<label class="form-label">Kitta No</label>
 									<input type="text" name="legs[{{ $index }}][kitta_no]" class="form-control" value="{{ $leg->kitta_no }}">
 								</div>
-								<div class="col-md-3">
+								<div class="col-md-2">
 									<label class="form-label">Owner</label>
 									<input type="text" name="legs[{{ $index }}][owner]" class="form-control" value="{{ $leg->owner }}">
 								</div>
-								<div class="col-md-2">
+								<div class="col-md-3">
 									<label class="form-label">Amount (NPR)</label>
-									<input type="number" name="legs[{{ $index }}][amount]" class="form-control" value="{{ $leg->amount }}" step="0.01" min="0">
+									<input type="text" inputmode="decimal" name="legs[{{ $index }}][amount]" class="form-control npr-amount" value="{{ old('legs.'.$index.'.amount', $leg->amount !== null ? format_npr($leg->amount, fmod((float) $leg->amount, 1) == 0.0 ? 0 : 2) : '') }}">
 								</div>
 								<div class="col-md-2">
 									<label class="form-label">Remarks</label>
@@ -217,13 +217,13 @@ function addTowerLeg() {
 				<label class="form-label">Kitta No</label>
 				<input type="text" name="legs[${legIndex}][kitta_no]" class="form-control" placeholder="K-${String(legIndex + 1).padStart(3, '0')}">
 			</div>
-			<div class="col-md-3">
+			<div class="col-md-2">
 				<label class="form-label">Owner</label>
 				<input type="text" name="legs[${legIndex}][owner]" class="form-control" placeholder="Owner Name">
 			</div>
-			<div class="col-md-2">
+			<div class="col-md-3">
 				<label class="form-label">Amount (NPR)</label>
-				<input type="number" name="legs[${legIndex}][amount]" class="form-control" placeholder="0" step="0.01" min="0">
+				<input type="text" inputmode="decimal" name="legs[${legIndex}][amount]" class="form-control npr-amount" placeholder="0">
 			</div>
 			<div class="col-md-2">
 				<label class="form-label">Remarks</label>
