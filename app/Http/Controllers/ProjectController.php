@@ -11,7 +11,7 @@ class ProjectController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
+    {dd('here');
         $projects = Project::orderBy('id')->paginate(10);
 
         return view('projects.index', compact('projects'));
