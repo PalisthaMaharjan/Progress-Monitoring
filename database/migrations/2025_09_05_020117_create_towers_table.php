@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('project_id')->constrained()->onDelete('cascade');
             $table->string('tower_name');
             $table->string('tower_type'); // Suspension, Angle, Terminal, etc.
+            $table->string('address');
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();
             $table->integer('foundation_progress')->default(0); // 0-100

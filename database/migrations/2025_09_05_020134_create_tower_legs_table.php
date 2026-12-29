@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('tower_legs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('tower_id')->constrained()->onDelete('cascade');
-            $table->string('leg_name'); // A, B, C, D
-            $table->string('kitta_no');
-            $table->string('owner');
-            $table->decimal('amount', 10, 2);
+            $table->string('leg_name')->nullable(); // A, B, C, D
+            $table->string('kitta_no')->nullable();
+            $table->string('owner')->nullable();
+            $table->decimal('amount', 10, 2)->nullable();
             $table->string('remarks')->nullable();
             $table->timestamps();
         });
